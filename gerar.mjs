@@ -1,6 +1,8 @@
 // Gera todos os ficheiros da marca a partir de brand.json e dos desenhos abaixo.
 //   node gerar.mjs              escreve marca/, produtos/ e site/
 //   node gerar.mjs --verificar  falha se algum ficheiro gerado estiver desatualizado
+//   node gerar.mjs --logotipo PALAVRA --nome "NORAVIS Palavra" --saida <pasta>
+//                               desenha o logótipo de um produto que não entra nesta marca pública (ver BRAND.md)
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
@@ -25,6 +27,8 @@ const noravisFim = 930
 const letras = {
   A: { w: 110, d: x => `M${x} 180L${x + 55} 0M${x + 55} 0L${x + 110} 180M${x + 22} 108H${x + 88}` },
   C: { w: 120, d: x => `M${x + 120} 22Q${x + 98} 0 ${x + 62} 0H${x + 40}Q${x} 0 ${x} 40V140Q${x} 180 ${x + 40} 180H${x + 62}Q${x + 98} 180 ${x + 120} 158` },
+  E: { w: 95, d: x => `M${x + 95} 0H${x}V180H${x + 95}M${x} 90H${x + 80}` },
+  H: { w: 110, d: x => `M${x} 180V0M${x + 110} 0V180M${x} 90H${x + 110}` },
   I: { w: 0, d: x => `M${x} 0V180` },
   M: { w: 130, d: x => `M${x} 180V0L${x + 65} 112L${x + 130} 0V180` },
   N: { w: 100, d: x => `M${x} 180V0M${x} 0L${x + 100} 180M${x + 100} 180V0` },
@@ -109,6 +113,24 @@ const variantes = {
   preto: { simboloCor: C.tinta, nomeCor: C.tinta, produtoCor: C.tinta, fundo: 'claro' },
   branco: { simboloCor: C.branco, nomeCor: C.branco, produtoCor: C.branco, fundo: 'escuro' },
 }
+
+// Produto fora do catálogo (uma ferramenta interna, por exemplo): o mesmo desenho, escrito só na pasta pedida.
+// Nada aqui toca em marca/, produtos/, site/ ou ficheiros.json.
+const opcao = nome => { const i = process.argv.indexOf('--' + nome); return i > 0 ? process.argv[i + 1] : undefined }
+if (process.argv.includes('--logotipo')) {
+  const texto = opcao('logotipo'), titulo = opcao('nome'), saida = opcao('saida')
+  if (!texto || !titulo || !saida) throw new Error('Uso: node gerar.mjs --logotipo PALAVRA --nome "NORAVIS Palavra" --saida <pasta>')
+  mkdirSync(saida, { recursive: true })
+  for (const [nome, v] of Object.entries(variantes)) {
+    const { svg } = logotipo({ ...v, produto: texto, titulo })
+    writeFileSync(join(saida, `logotipo-${nome}.svg`), svg)
+    writeFileSync(join(saida, `logotipo-${nome}.png`), png(svg, { mode: 'width', value: 1200 }))
+  }
+  writeFileSync(join(saida, 'email.png'), png(logotipo({ ...variantes.claro, produto: texto, titulo }).svg, { mode: 'height', value: 120 }))
+  console.log(`Logótipo «${titulo}» (marca v${brand.versao}) escrito em ${saida}.`)
+  process.exit(0)
+}
+
 const catalogo = { versao: brand.versao, marca: {}, produtos: {} }
 
 for (const [nome, v] of Object.entries(variantes)) {

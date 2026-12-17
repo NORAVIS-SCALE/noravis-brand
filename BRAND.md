@@ -37,6 +37,16 @@ Fonte única da marca NORAVIS e dos produtos (NORAVIS CRM, NORAVIS OS, …). O m
 3. Corra `npm run gerar` e confira o manual em `site/index.html`.
 4. Suba a versão em `brand.json` e em `package.json`, faça commit e crie a etiqueta `vX.Y.Z`.
 
+## Produto que não é público
+
+Uma ferramenta interna usa o mesmo logótipo, mas não entra em `brand.json` nem no manual. O desenho gera-se para dentro do repositório dessa ferramenta:
+
+```sh
+node gerar.mjs --logotipo PALAVRA --nome "NORAVIS Palavra" --saida <pasta>
+```
+
+Escreve `logotipo-claro|escuro|preto|branco` (SVG e PNG) e `email.png` na pasta indicada e não altera nenhum ficheiro deste repositório. Os ícones e as cores continuam a vir daqui, por versão.
+
 ## Quem presta o serviço
 
 Nome, NIF/NIPC, morada, regime de IVA e contactos do prestador escrevem-se só em `brand.json` → `empresa.entidade`. `npm run gerar` valida o NIF e gera `marca/empresa.json`, com os textos prontos (`identificacao`, `morada.linha`, `iva.texto`). O OS, o CRM e o noravis.pt sincronizam esse ficheiro e geram daí o rodapé, a privacidade e os termos: nunca escreva estes dados à mão numa aplicação.
