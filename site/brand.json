@@ -1,6 +1,6 @@
 {
   "$comment": "Fonte única da marca NORAVIS. Edite aqui e corra `npm run gerar`; os ficheiros em marca/, produtos/ e site/ são gerados.",
-  "versao": "1.1.0",
+  "versao": "1.2.0",
   "empresa": {
     "nome": "NORAVIS",
     "assinatura": "Direto à solução.",
