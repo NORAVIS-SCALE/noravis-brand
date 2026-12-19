@@ -1,7 +1,7 @@
 {
-  "versao": "1.2.0",
+  "versao": "1.2.1",
   "catalogo": {
-    "versao": "1.2.0",
+    "versao": "1.2.1",
     "marca": {
       "logotipo": {
         "claro": {
@@ -100,7 +100,7 @@
     "empresa": "marca/empresa.json"
   },
   "ficheiros": {
-    "marca/empresa.json": "10449be765c3581c829db75a2140d127903f4f8a6b39a586eecf2c96aa1891dc",
+    "marca/empresa.json": "0dff20684674b3ff9fe29af6ed68bdf2e699148a64540b541ef47248895a2bc8",
     "marca/favicon.ico": "9523866227ddbcf929334073bfe747fe223d5400411857b6e9d1ffb482456335",
     "marca/icone-180.png": "ea184e1ce02072013ea543b42ed8db01610b3847af381544f0da9355e2dfd6d8",
     "marca/icone-192.png": "41829953fbdde689355df3da437256e3084ef10b407f6a2e72e9d316eed4cdab",
@@ -117,7 +117,7 @@
     "marca/simbolo-azul.svg": "6640acbd2d85f96d02bb3a5b3f71e4816317717c76679f87e19a578860496198",
     "marca/simbolo-branco.svg": "7347b16e4cbc9b4f6c7cfe2c34bfd64c17eb6a33a832d5b7516a9214cf7acad6",
     "marca/simbolo-preto.svg": "00e3fb3bbe8bc22bb1d6cc163072c05e73922f34330fdb5d3bdb6ae7f96f8d25",
-    "marca/tokens.css": "89420a7b7dc62bc9e55f54a2b88e76b35120498c88e06bc3b98d3e3a136160f3",
+    "marca/tokens.css": "74dd3719dace6f50419156197c998d7bc34eb50cfbd638cf2735412ad9aba04b",
     "produtos/crm/email.png": "81506fd47c7e8568d0d2bf442839acd9e4d9b39b8494169017dbddd20165e24d",
     "produtos/crm/logotipo-branco.png": "a6b52e4244528d4daf4c9ebd9b3803566f4d6074eb9d52a6a74e67346d630464",
     "produtos/crm/logotipo-branco.svg": "dc1a5c57f8ea84d1bfade72da30b4a6756650a176b7dbaa5926db649e59d7817",

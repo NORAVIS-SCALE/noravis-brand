@@ -1,12 +1,12 @@
 {
   "$comment": "Fonte única da marca NORAVIS. Edite aqui e corra `npm run gerar`; os ficheiros em marca/, produtos/ e site/ são gerados.",
-  "versao": "1.2.0",
+  "versao": "1.2.1",
   "empresa": {
     "nome": "NORAVIS",
     "assinatura": "Direto à solução.",
     "site": "https://noravis.pt",
     "manual": "https://brand.noravis.pt",
-    "repositorio": "https://github.com/NORAVIS-CRM/noravis-brand",
+    "repositorio": "https://github.com/NORAVIS-SCALE/noravis-brand",
     "contacto": "hello@noravis.pt",
     "entidade": {
       "$comment": "Quem presta os serviços NORAVIS (sites, termos, privacidade, contratos). Gera marca/empresa.json, que as aplicações sincronizam. Ao constituir a empresa: tipo \"sociedade\", nome = firma, nif = NIPC, registoComercial e capitalSocial.",
