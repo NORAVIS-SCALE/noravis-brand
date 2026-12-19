@@ -56,4 +56,4 @@ Ao mudar o prestador (por exemplo, ao constituir a empresa: `tipo` «sociedade»
 ## Usar numa aplicação
 
 As aplicações **não** carregam ficheiros de brand.noravis.pt em tempo de execução. Guardam uma cópia de uma versão concreta (etiqueta git), sincronizada por um comando próprio de cada repositório (no CRM: `npm run marca`). Ficheiros de uma versão:
-`https://raw.githubusercontent.com/NORAVIS-CRM/noravis-brand/vX.Y.Z/<caminho>`.
+`https://raw.githubusercontent.com/NORAVIS-SCALE/noravis-brand/vX.Y.Z/<caminho>`.

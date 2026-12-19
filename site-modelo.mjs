@@ -59,7 +59,7 @@ ${produtos.map(([, p]) => `<h3>${e(p.nome)}</h3><div class="grelha">${Object.ent
 <section id="programadores"><h2>Programadores e agentes</h2><p class="intro">A marca vive no repositório <a href="${e(brand.empresa.repositorio)}">${e(brand.empresa.repositorio.replace('https://', ''))}</a>. Cada versão é uma etiqueta (<code>v${e(brand.versao)}</code>). As aplicações guardam uma cópia da versão que usam; não carregam ficheiros deste site em tempo de execução.</p>
 <ul class="lista"><li><a href="brand.json">brand.json</a>: cores, tipografia, produtos, escrita e regras.</li><li><a href="ficheiros.json">ficheiros.json</a>: catálogo de ficheiros com o SHA-256 de cada um.</li><li><a href="marca/tokens.css">tokens.css</a>: variáveis CSS (<code>--noravis-azul</code>, …).</li><li><a href="llms.txt">llms.txt</a>: resumo para agentes de IA.</li></ul>
 <pre>// Ficheiro de uma versão concreta
-https://raw.githubusercontent.com/NORAVIS-CRM/noravis-brand/v${e(brand.versao)}/produtos/crm/logotipo-claro.svg</pre></section>
+https://raw.githubusercontent.com/NORAVIS-SCALE/noravis-brand/v${e(brand.versao)}/produtos/crm/logotipo-claro.svg</pre></section>
 </main>
 <footer>NORAVIS · Manual da marca v${e(brand.versao)} · <a href="${e(brand.empresa.site)}">${e(brand.empresa.site.replace('https://', ''))}</a> · <a href="mailto:${e(brand.empresa.contacto)}">${e(brand.empresa.contacto)}</a></footer>
 </body></html>
